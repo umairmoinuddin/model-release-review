@@ -12,6 +12,14 @@ The service checks process-local bearer tokens and binds approval to the report 
 
 [Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_gate.py) · [Research capabilities](CAPABILITIES.md)
 
+## My engineering decisions
+
+- **Design** — I designed a release review where a single disclosure can block a candidate regardless of its overall score.
+- **Implementation** — I implemented [approval checks](review.py) and a [local canary simulation](staging.py) that ties each approval to the exact report reviewed.
+- **AI assistance** — I used AI to help build the synthetic review prototype and describe its release criteria.
+- **What failed** — The model got 14 of 16 decisions right but answered twice when it should have abstained. I held the release.
+- **Before production** — I’d bind approvals to authenticated reviewers and the deployed artifact, then rehearse rollback with the on-call team.
+
 ## When can a passing accuracy score be dangerous?
 
 | Evidence | What to inspect |
