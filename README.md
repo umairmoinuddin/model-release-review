@@ -2,7 +2,11 @@
 
 **Should a model ship after 14 correct decisions out of 16?** Two answers violated the abstention rule. All three model runs triggered a hold. Enforcing retrieval constraints moved the candidate to human review without granting release approval.
 
-[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_gate.py)
+[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_gate.py) · [Research capabilities](CAPABILITIES.md)
+
+## Human-in-the-loop evaluation
+
+[Approval tests](test_review.py) cover self-approval, stale evidence, withdrawal and unknown reviewers. **Deterministic and model-based graders** inform different decisions. The [LLM-as-a-Judge study](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/RESEARCH.md) shows why a model verdict alone cannot authorize a canary. This repository simulates the release decision locally.
 
 ## Release decisions for a retrieval assistant
 
