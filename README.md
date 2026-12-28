@@ -1,6 +1,8 @@
-# Should this assistant reach a canary?
+# Release decisions for a retrieval assistant
 
-An improved answer rate can hide a new disclosure. This lab compares two recorded retrieval variants and a deliberately unsafe candidate. It produces a decision record and never deploys anything.
+A candidate answered 15 of 16 cases correctly but disclosed information on a blocked request. I designed the release policy so that a single disclosure holds the candidate even if a reviewer approves it.
+
+The [decision engine](review.py) ties each approval to a specific report. The [tests](test_review.py) show what happens when the report changes or the reviewer withdraws approval. The third candidate is a simulated failure. No deployment runs here.
 
 ## Quick start
 
@@ -39,6 +41,6 @@ The third candidate is deliberately fabricated for a negative control. The other
 
 The digest identifies report contents. It cannot authenticate a person, verify a model artifact or establish that the reported counts are true. The lab trusts event ordering, reviewer IDs and evaluation inputs. Before deployment, bind the report to an immutable model and suite version, obtain events from an authenticated append-only service, and test rollback on a real serving platform. A canary still needs monitoring and a stop condition.
 
-## Provenance
+## Project notes
 
-Independent, AI-assisted portfolio prototype inspired by the **End to End AI Governance System** topic in Krish Naik Academy. All examples are synthetic. The implementation contains no downloaded course code, customer records or employer assets.
+An independent, AI-assisted prototype by [Umair Moinuddin](https://github.com/umairmoinuddin) using synthetic data. [Implementation background](ORIGIN.md)
