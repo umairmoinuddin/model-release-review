@@ -1,6 +1,6 @@
 # Risk-based release evaluation for retrieval agents
 
-[Run the Kubernetes rollback experiment](canary/) · [Inspect build and latency results](https://github.com/umairmoinuddin/model-release-review/actions/workflows/cluster.yml)
+**[Kubernetes rollback experiment](canary/)** · [12,288 authenticated neural requests in 60.42 seconds](https://github.com/umairmoinuddin/model-release-review/actions/runs/52261245467#summary-161615367755) · [Inspect build and latency results](https://github.com/umairmoinuddin/model-release-review/actions/workflows/cluster.yml)
 
 **Can a reviewer reverse a canary decision?** [Run a temporary local HTTP service](staging.py) with `python staging.py`. The [recorded sequence](staging.json) starts stable, rejects missing credentials (401) and owner approval (403), accepts a reviewer (200), serves the aliases candidate name, then accepts withdrawal (200) and returns to stable.
 
