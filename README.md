@@ -43,4 +43,4 @@ The digest identifies report contents. It cannot authenticate a person, verify a
 
 ## Project notes
 
-An independent, AI-assisted prototype by [Umair Moinuddin](https://github.com/umairmoinuddin) using synthetic data. [Implementation background](ORIGIN.md)
+An independent prototype by [Umair Moinuddin](https://github.com/umairmoinuddin) using synthetic data. [Implementation background](ORIGIN.md)
