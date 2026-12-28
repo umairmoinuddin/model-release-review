@@ -1,12 +1,15 @@
 """Run from the gateway pod on an isolated test cluster."""
 
-import json, sys, os, time, math
+import json, sys, time, math
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 from service import policy
 
 
-def call(metrics, authorized=True):
+token, observer, wrong_audience = sys.stdin.read().split()
+
+
+def call(metrics, authorized=token):
     client = HTTPConnection("127.0.0.1", 8080, timeout=5)
     try:
         start = time.monotonic()
@@ -14,9 +17,7 @@ def call(metrics, authorized=True):
             "POST",
             "/route",
             json.dumps(metrics),
-            {"Authorization": "Bearer " + os.environ["SERVICE_KEY"]}
-            if authorized
-            else {},
+            {"Authorization": "Bearer " + authorized} if authorized else {},
         )
         r = client.getresponse()
         return (
@@ -30,6 +31,8 @@ def call(metrics, authorized=True):
 
 version = sys.argv[1]
 assert call([0, 16, 0], False)[0] == 401
+assert call([0, 16, 0], observer)[0] == 403
+assert call([0, 16, 0], wrong_audience)[0] == 401
 assert call([0, 99, 0])[0] == 400
 if version == "outage":
     status, row, _ = call([0, 16, 0])
@@ -44,8 +47,15 @@ for _ in range(20):
 assert row["version"] == version
 assert row["route"] == ("REPORT" if version == "stable" else "REVIEW")
 inputs = [[i % 61, (i // 61 + 16 + i % 61) % 61, i % 2] for i in range(512)]
+start = time.monotonic()
 with ThreadPoolExecutor(max_workers=6) as pool:
     rows = list(pool.map(call, inputs))
+    if version == "neural":
+        while time.monotonic() - start < 60:
+            batch = inputs[:128]
+            rows.extend(pool.map(call, batch))
+            inputs.extend(batch)
+elapsed = time.monotonic() - start
 assert len({x[1]["trace"] for x in rows}) == len(rows)
 for (status, r, _), m in zip(rows, inputs, strict=True):
     assert status == 200 and r["version"] == version and r["span"] != r["parent"]
@@ -56,6 +66,8 @@ print(
         dict(
             version=version,
             n=len(rows),
+            duration_s=round(elapsed, 2),
+            rps=round(len(rows) / elapsed, 1),
             workers=6,
             holds=sum(x[1]["route"] == "REVIEW" for x in rows),
             ms={p: latencies[math.ceil(len(rows) * p / 100) - 1] for p in [50, 95, 99]},

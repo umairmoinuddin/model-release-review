@@ -64,7 +64,23 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/route":
             return self.send(404, {})
         auth = self.headers.get("Authorization", "")
-        if not secrets.compare_digest(auth.encode(), ("Bearer " + KEY).encode()):
+        if VERSION == "gateway":
+            if not auth.startswith("Bearer "):
+                return self.send(401, {})
+            try:
+                claims = jwt.decode(
+                    auth[7:],
+                    PUBLIC_KEY,
+                    algorithms=["RS256"],
+                    audience="routing-lab",
+                    issuer=ISSUER,
+                    options={"require": ["exp", "sub", "iat", "aud", "iss"]},
+                )
+            except jwt.InvalidTokenError:
+                return self.send(401, {})
+            if claims["sub"] != "system:serviceaccount:default:probe":
+                return self.send(403, {})
+        elif not secrets.compare_digest(auth.encode(), ("Bearer " + KEY).encode()):
             return self.send(401, {})
         try:
             size = int(self.headers.get("Content-Length", 0))
@@ -124,6 +140,15 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     VERSION = Path("/version").read_text().strip()
     KEY = os.environ["SERVICE_KEY"]
+    if VERSION == "gateway":
+        import jwt
+
+        trusted = json.loads(KEY)
+        ISSUER = trusted["issuer"]
+        keys = jwt.PyJWKSet.from_dict(trusted["jwks"]).keys
+        if len(keys) != 1:
+            raise RuntimeError("Expected a fresh single-key lab cluster")
+        PUBLIC_KEY = keys[0].key
     DOWNSTREAM = os.environ.get("ROUTER_KEY")
     if (
         not KEY
