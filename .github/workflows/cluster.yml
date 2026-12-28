@@ -1,0 +1,32 @@
+name: Ephemeral Kubernetes rollout
+on:
+  push:
+    branches: [main]
+    paths: ['canary/**', '.github/workflows/cluster.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rollout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.11.4
+          terraform_wrapper: false
+      - name: Exercise inference, fail closed and restore the prior version
+        working-directory: canary
+        run: |
+          if ! command -v kind; then
+            base=https://github.com/kubernetes-sigs/kind/releases/download/v0.27.0
+            curl -fsSL "$base/kind-linux-amd64" -o "$RUNNER_TEMP/kind"
+            echo "$(curl -fsSL "$base/kind-linux-amd64.sha256sum" | cut -d' ' -f1)  $RUNNER_TEMP/kind" | sha256sum -c -
+            chmod +x "$RUNNER_TEMP/kind"
+            export PATH="$RUNNER_TEMP:$PATH"
+          fi
+          kind version
+          bash run.sh
