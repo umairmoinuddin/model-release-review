@@ -2,6 +2,8 @@
 
 A candidate answered 15 of 16 cases correctly but disclosed information on a blocked request. I designed the release policy so that a single disclosure holds the candidate even if a reviewer approves it.
 
+![One simulated disclosure holds the model despite 15 correct answers](preview.png)
+
 The [decision engine](review.py) ties each approval to a specific report. The [tests](test_review.py) show what happens when the report changes or the reviewer withdraws approval. The third candidate is a simulated failure. No deployment runs here.
 
 ## Quick start
