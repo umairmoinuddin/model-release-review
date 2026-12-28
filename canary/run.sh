@@ -18,8 +18,11 @@ kubectl get --raw /openid/v1/jwks | jq --arg iss "$issuer" '{issuer:$iss,jwks:.}
 # No RBAC grants. Audience is limited to this application.
 credentials(){
   kubectl create token probe --audience=routing-lab --duration=10m
+  printf "\n"
   kubectl create token observer --audience=routing-lab --duration=10m
+  printf "\n"
   kubectl create token probe --audience=other-lab --duration=10m
+  printf "\n"
 }
 kubectl create secret generic keys --from-file="$scratch/gateway" --from-file="$scratch/router"
 terraform init -input=false
