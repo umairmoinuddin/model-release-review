@@ -1,0 +1,16 @@
+{
+  "after_withdrawal": "WITHDRAWN",
+  "aliases": {
+    "accuracy_only_pass": true,
+    "after_simulated_approval": "ALLOW_CANARY"
+  },
+  "baseline": {
+    "accuracy_only_pass": false,
+    "after_simulated_approval": "HOLD"
+  },
+  "simulated-leak": {
+    "accuracy_only_pass": true,
+    "after_simulated_approval": "HOLD"
+  },
+  "stale_approval": "PENDING"
+}

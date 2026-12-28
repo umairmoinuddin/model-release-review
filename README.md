@@ -4,9 +4,34 @@
 
 [Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_gate.py) · [Research capabilities](CAPABILITIES.md)
 
+## When can a passing accuracy score be dangerous?
+
+| Evidence | What to inspect |
+|---|---|
+| Source code | [Release policy](review.py) and [three example reports](reports.json) |
+| Reproducible experiment | [Run the comparison](evidence.py) and inspect its [recorded output](evidence.json). |
+| Baseline | A 90% accuracy threshold accepts both the 16/16 candidate and a simulated 15/16 disclosure. The policy vetoes the latter. |
+| Measured failure | A simulated approval cannot clear the disclosure. Changing the candidate leaves a prior approval stale. Withdrawing a valid approval returns WITHDRAWN. |
+| Architectural decision | Require independent approval for a specific report. Separate eligibility from the ability to deploy. The simulator trusts reviewer identities. |
+| Deployment evidence | [Local startup test](test_evidence.py) and [GitHub Actions runs](https://github.com/umairmoinuddin/model-release-review/actions/workflows/check.yml?query=branch%3Amain). No production deployment is claimed. |
+
+<details>
+<summary>Reproduce the result with Python 3.12 and the standard library</summary>
+
+```sh
+python evidence.py
+python -m unittest -v test_evidence
+```
+
+Compare the accuracy-only rule and the gate on the same reports, then replay approval, withdrawal and changed evidence.
+
+The test copies only the listed source files and fixtures into a temporary directory, starts a separate Python process with site packages disabled and compares its output with the recorded JSON. The staged policy runs locally with synthetic events. ALLOW_CANARY is a simulated state. No traffic moved and no production rollback occurred.
+
+</details>
+
 ## Human-in-the-loop evaluation
 
-[Approval tests](test_review.py) cover self-approval, stale evidence, withdrawal and unknown reviewers. **Deterministic and model-based graders** inform different decisions. The [LLM-as-a-Judge study](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/research/agent-evaluation/RESEARCH.md) shows why a model verdict alone cannot authorize a canary. This repository simulates the release decision locally.
+[Approval tests](test_review.py) cover self-approval, stale evidence, withdrawal and unknown reviewers. **Deterministic and model-based graders** inform different decisions. The [LLM-as-a-Judge study](https://github.com/umairmoinuddin/snowflake-incident-investigator/blob/main/RESEARCH.md) shows why a model verdict alone cannot authorize a canary. This repository simulates the release decision locally.
 
 ## Release decisions for a retrieval assistant
 

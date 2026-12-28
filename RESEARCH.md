@@ -6,7 +6,7 @@ A reviewer approves a specific report digest. The [decision engine](review.py) r
 
 ## Recursive self-improvement safeguards
 
-The [companion training policy](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/research/agent-evaluation/acceleration/oversight.py) restricts early use of a simulated checkpoint. This repository checks a separate question after evaluation. Can the candidate owner approve their own evidence? The tests reject that action. No model can promote itself through these examples.
+The [companion training policy](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/blob/main/acceleration/oversight.py) restricts early use of a simulated checkpoint. This repository checks a separate question after evaluation. Can the candidate owner approve their own evidence? The tests reject that action. No model can promote itself through these examples.
 
 [Project evidence and related studies](CAPABILITIES.md)
 
@@ -25,7 +25,7 @@ The [research adapter](research_gate.py) cannot authorize a canary. A passing de
 
 ## Reproduce the study
 
-Use the matching research versions of the six repositories listed in the [evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform/tree/research/agent-evaluation). From the platform root, install the dependencies in `acceleration/requirements.txt` with Python 3.12. Place all six checkouts under one parent directory.
+Use the default branches of the six repositories listed in the [evaluation platform](https://github.com/umairmoinuddin/applied-ai-evaluation-platform). From the platform root, install the dependencies in `acceleration/requirements.txt` with Python 3.12. Place all six checkouts under one parent directory.
 
 ```sh
 python acceleration/run.py .. runs/fixed --age-days 15 --approved-simulation
