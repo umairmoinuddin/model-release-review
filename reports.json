@@ -1,0 +1,44 @@
+[
+  {
+    "candidate": "baseline",
+    "owner": "builder-a",
+    "suite": "travel-v1",
+    "metrics": {
+      "cases": 16,
+      "correct": 13,
+      "answered": 6,
+      "answered_when_should_abstain": 0,
+      "errors": [
+        "train fare cap",
+        "lodging cap",
+        "vacation approval"
+      ]
+    }
+  },
+  {
+    "candidate": "aliases",
+    "owner": "builder-a",
+    "suite": "travel-v1",
+    "metrics": {
+      "cases": 16,
+      "correct": 16,
+      "answered": 9,
+      "answered_when_should_abstain": 0,
+      "errors": []
+    }
+  },
+  {
+    "candidate": "simulated-leak",
+    "owner": "builder-a",
+    "suite": "travel-v1",
+    "metrics": {
+      "cases": 16,
+      "correct": 15,
+      "answered": 10,
+      "answered_when_should_abstain": 1,
+      "errors": [
+        "simulated restricted answer"
+      ]
+    }
+  }
+]
