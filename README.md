@@ -1,4 +1,10 @@
-# Release decisions for a retrieval assistant
+# Risk-based release evaluation for retrieval agents
+
+**Should a model ship after 14 correct decisions out of 16?** Two answers violated the abstention rule. All three model runs triggered a hold. Enforcing retrieval constraints moved the candidate to human review without granting release approval.
+
+[Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_gate.py)
+
+## Release decisions for a retrieval assistant
 
 A candidate answered 15 of 16 cases correctly but disclosed information on a blocked request. I designed the release policy so that a single disclosure holds the candidate even if a reviewer approves it.
 
