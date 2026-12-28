@@ -1,5 +1,9 @@
 # Risk-based release evaluation for retrieval agents
 
+**Can a reviewer reverse a canary decision?** [Run a temporary local HTTP service](staging.py) with `python staging.py`. The [recorded sequence](staging.json) starts stable, rejects missing credentials (401) and owner approval (403), accepts a reviewer (200), serves the aliases candidate name, then accepts withdrawal (200) and returns to stable.
+
+The service checks process-local bearer tokens and binds approval to the report digest for 60 seconds. [Tests](test_staging.py) cover expiration, changed evidence and a disclosure veto. The probe switches a local candidate pointer. It does not move production traffic, authenticate real people or verify a deployed binary. For deployment, bind an immutable build digest to an external reviewer identity and persist the audit trail.
+
 **Should a model ship after 14 correct decisions out of 16?** Two answers violated the abstention rule. All three model runs triggered a hold. Enforcing retrieval constraints moved the candidate to human review without granting release approval.
 
 [Research design and findings](RESEARCH.md) · [Recorded results](research-results.json) · [Experiment code](research_gate.py) · [Research capabilities](CAPABILITIES.md)
